@@ -1,88 +1,113 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
 
 const links = [
   { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "#about" },
+  { label: "Process", href: "#process" },
 ];
 
 export function Navbar() {
   const { theme, toggle } = useTheme();
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    let lastY = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      setHidden(y > 120 && y > lastY);
-      lastY = y;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
 
   return (
-    <header
-      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[min(1180px,calc(100%-24px))] transition-all duration-500 ${
-        hidden ? "-translate-y-32 opacity-0" : "translate-y-0 opacity-100"
-      }`}
-    >
-      <nav className="glass-nav border border-border rounded-pill px-5 py-3 flex items-center justify-between shadow-soft">
-        <a href="#top" className="font-display italic text-2xl font-semibold tracking-tight">
-          Christiana<span className="text-primary">.</span>
-        </a>
-        <ul className="hidden md:flex items-center gap-8 text-sm font-medium">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                className="relative text-foreground/80 hover:text-foreground transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:h-px after:w-0 hover:after:w-full after:bg-primary after:transition-all"
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="flex items-center gap-2">
+    <>
+      <header className="fixed top-0 left-0 right-0 z-50">
+        <div className="flex items-center justify-between px-5 md:px-10 py-5 md:py-7">
+          <a href="#top" className="font-display text-2xl md:text-3xl font-bold tracking-tight">
+            Christiana<span className="text-primary">.</span>
+          </a>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={toggle}
+              aria-label="Toggle theme"
+              className="size-11 rounded-full glass-nav border border-border flex items-center justify-center hover:border-foreground/40 transition-colors"
+            >
+              {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
+            </button>
+
+            <a
+              href="#contact"
+              className="hidden sm:inline-flex items-center gap-2 rounded-full glass-nav border border-border px-5 h-11 text-sm font-medium hover:border-foreground/40 transition-colors"
+            >
+              Let's work together
+            </a>
+
+            <button
+              onClick={() => setOpen(true)}
+              aria-label="Menu"
+              className="size-11 rounded-full glass-nav border border-border flex items-center justify-center hover:border-foreground/40 transition-colors"
+            >
+              <Menu className="size-4" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Fullscreen menu overlay */}
+      <div
+        className={`fixed inset-0 z-[60] bg-background transition-all duration-500 ${
+          open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      >
+        <div className="flex items-center justify-between px-5 md:px-10 py-5 md:py-7">
+          <span className="font-display text-2xl md:text-3xl font-bold tracking-tight">
+            Christiana<span className="text-primary">.</span>
+          </span>
           <button
-            onClick={toggle}
-            aria-label="Toggle theme"
-            className="size-10 rounded-full border border-border flex items-center justify-center hover:bg-surface transition-colors"
+            onClick={() => setOpen(false)}
+            aria-label="Close"
+            className="size-11 rounded-full border border-border flex items-center justify-center hover:border-foreground/40"
           >
-            {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
-          </button>
-          <button
-            onClick={() => setOpen((o) => !o)}
-            aria-label="Menu"
-            className="md:hidden size-10 rounded-full border border-border flex items-center justify-center"
-          >
-            {open ? <X className="size-4" /> : <Menu className="size-4" />}
+            <X className="size-4" />
           </button>
         </div>
-      </nav>
 
-      {open && (
-        <div className="md:hidden mt-2 glass-nav border border-border rounded-2xl p-4 shadow-soft animate-fade-up">
-          <ul className="flex flex-col gap-1">
-            {links.map((l) => (
+        <nav className="px-6 md:px-16 mt-12 md:mt-24">
+          <ul className="space-y-2 md:space-y-3">
+            {links.map((l, i) => (
               <li key={l.href}>
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block px-3 py-3 rounded-xl hover:bg-surface text-base font-medium"
+                  className="group flex items-baseline gap-6 font-display text-[44px] md:text-[88px] leading-[1.05] font-bold tracking-tight text-foreground/70 hover:text-foreground transition-colors"
                 >
-                  {l.label}
+                  <span className="font-sans text-xs md:text-sm text-muted-foreground tabular-nums">
+                    0{i + 1}
+                  </span>
+                  <span>
+                    {l.label}
+                    <span className="inline-block ml-3 opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-primary">
+                      →
+                    </span>
+                  </span>
                 </a>
               </li>
             ))}
           </ul>
-        </div>
-      )}
-    </header>
+
+          <div className="mt-16 md:mt-24 flex flex-col md:flex-row md:items-end md:justify-between gap-8 text-sm">
+            <div>
+              <p className="text-muted-foreground mb-2">Get in touch</p>
+              <a
+                href="mailto:queenchristiana1999@gmail.com"
+                className="font-display text-xl md:text-2xl font-semibold hover:text-primary transition-colors"
+              >
+                queenchristiana1999@gmail.com
+              </a>
+            </div>
+            <p className="text-muted-foreground">Abuja, Nigeria · Available Worldwide</p>
+          </div>
+        </nav>
+      </div>
+    </>
   );
 }
