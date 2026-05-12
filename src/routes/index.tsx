@@ -1,26 +1,51 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Navbar } from "@/components/site/Navbar";
+import { Hero } from "@/components/site/Hero";
+import { Stats } from "@/components/site/Stats";
+import { Services } from "@/components/site/Services";
+import { Work } from "@/components/site/Work";
+import { Process } from "@/components/site/Process";
+import { About } from "@/components/site/About";
+import { Testimonial } from "@/components/site/Testimonial";
+import { Contact } from "@/components/site/Contact";
+import { Footer } from "@/components/site/Footer";
 
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({
+    meta: [
+      { title: "Christiana Salawudeen — Product Designer & Virtual Assistant" },
+      {
+        name: "description",
+        content:
+          "Product Designer (Web & Mobile) and Virtual Assistant based in Abuja, Nigeria. Helping founders ship beautiful digital products and run smarter operations.",
+      },
+      { property: "og:title", content: "Christiana Salawudeen — Product Designer & VA" },
+      {
+        property: "og:description",
+        content:
+          "Beautiful product design, AI workflow automation, and virtual assistance for modern founders.",
+      },
+      { property: "og:type", content: "website" },
+    ],
+  }),
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
+function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground">
+      <Navbar />
+      <main>
+        <Hero />
+        <Stats />
+        <Services />
+        <Work />
+        <Process />
+        <About />
+        <Testimonial />
+        <Contact />
+      </main>
+      <Footer />
     </div>
   );
-}
-
-function Index() {
-  return <PlaceholderIndex />;
 }
