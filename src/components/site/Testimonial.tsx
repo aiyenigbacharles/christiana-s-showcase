@@ -6,7 +6,7 @@ export function Testimonial() {
       <div className="max-w-3xl mx-auto text-center">
         <Reveal>
           <h2 className="font-display font-bold text-[30px] md:text-[48px] leading-[1.05] tracking-tight">
-            Built on <em className="text-primary not-italic font-display italic">trust.</em>
+            Built on <em className="font-serif-italic text-primary">trust.</em>
           </h2>
         </Reveal>
 

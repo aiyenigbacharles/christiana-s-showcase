@@ -34,7 +34,7 @@ export function About() {
             <h2 className="font-display font-bold text-[30px] md:text-[48px] leading-[1.05] tracking-tight">
               The designer who
               <br />
-              also <em className="text-primary not-italic font-display italic">
+              also <em className="font-serif-italic text-primary">
                 runs the room.
               </em>
             </h2>

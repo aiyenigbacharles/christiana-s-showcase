@@ -30,7 +30,7 @@ export function Services() {
       <div className="max-w-6xl mx-auto">
         <Reveal>
           <h2 className="font-display font-bold text-[30px] md:text-[48px] leading-[1.05] tracking-tight max-w-3xl">
-            <em className="text-primary not-italic font-display italic">Everything</em> you need,
+            <em className="font-serif-italic text-primary">Everything</em> you need,
             <br />
             handled with precision.
           </h2>

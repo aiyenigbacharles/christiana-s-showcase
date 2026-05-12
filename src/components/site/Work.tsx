@@ -29,7 +29,7 @@ export function Work() {
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
             <h2 className="font-display font-bold text-[30px] md:text-[48px] leading-[1.05] tracking-tight">
-              Selected <em className="text-primary not-italic font-display italic">Work</em>
+              Selected <em className="font-serif-italic text-primary">Work</em>
             </h2>
             <p className="text-muted-foreground max-w-md">
               Projects that blend design thinking with real-world impact.

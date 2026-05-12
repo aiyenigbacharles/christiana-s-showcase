@@ -13,7 +13,7 @@ export function Contact() {
             <h2 className="font-display font-bold text-[34px] md:text-[64px] leading-[1.05] tracking-tight max-w-3xl mx-auto">
               Let's build something
               <br />
-              <em className="not-italic font-display italic" style={{ color: "#9D7AFF" }}>
+              <em className="font-serif-italic" style={{ color: "#9D7AFF" }}>
                 world-class
               </em>{" "}
               together.
