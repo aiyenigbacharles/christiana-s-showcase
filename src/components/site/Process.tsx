@@ -33,7 +33,7 @@ export function Process() {
         <Reveal>
           <h2 className="font-display font-bold text-[30px] md:text-[48px] leading-[1.05] tracking-tight max-w-3xl">
             A process built for{" "}
-            <em className="text-primary not-italic font-display italic">clarity</em>.
+            <em className="font-serif-italic text-primary">clarity</em>.
           </h2>
         </Reveal>
 
