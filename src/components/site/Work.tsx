@@ -93,11 +93,14 @@ export function Work() {
               >
                 <div
                   className="aspect-[4/3] w-full relative overflow-hidden"
-                  style={{ background: p.gradient }}
+                  style={{ backgroundColor: p.bg }}
                 >
-                  <div className="absolute inset-6 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-end p-5">
-                    <span className="font-display italic text-white/90 text-2xl">{p.name}</span>
-                  </div>
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  />
                 </div>
                 <div className="p-6">
                   <span className="inline-block rounded-pill bg-surface border border-border px-3 py-1 text-xs font-medium text-muted-foreground mb-3">
