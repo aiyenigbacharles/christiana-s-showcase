@@ -10,6 +10,7 @@ import { About } from "@/components/site/About";
 import { Testimonial } from "@/components/site/Testimonial";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
+import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -48,6 +49,7 @@ function Index() {
         <Contact />
       </main>
       <Footer />
+      <WhatsAppFloat />
     </div>
   );
 }
