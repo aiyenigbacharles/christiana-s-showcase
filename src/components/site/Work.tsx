@@ -1,5 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "./Reveal";
+import ecommerceImg from "@/assets/projects/ecommerce.png";
+import aboutUsImg from "@/assets/projects/about-us.png";
+import taxiImg from "@/assets/projects/taxi.png";
+import wildlifeImg from "@/assets/projects/wildlife.png";
+import shopaImg from "@/assets/projects/shopa.png";
+import renewableImg from "@/assets/projects/renewable.png";
+import charityImg from "@/assets/projects/charity.png";
 
 const projects = [
   {
@@ -7,49 +14,56 @@ const projects = [
     category: "Mobile App",
     desc: "End-to-end shopping experience with intuitive product discovery, cart flows, and a refined checkout journey.",
     href: "https://www.behance.net/gallery/226377575/E-commerce-mobile-app",
-    gradient: "linear-gradient(135deg, #6C47FF 0%, #FF6B6B 100%)",
+    image: ecommerceImg,
+    bg: "#F2EBDC",
   },
   {
     name: "Responsive About Us Page",
     category: "Web Design",
     desc: "Editorial About page exploring brand storytelling with a fully responsive layout system.",
     href: "https://www.behance.net/gallery/226384123/Responsive-About-Us-page",
-    gradient: "linear-gradient(135deg, #FF6B6B 0%, #FFB37A 100%)",
+    image: aboutUsImg,
+    bg: "#1B2A4A",
   },
   {
     name: "Taxi Mobile App",
     category: "Mobile App",
     desc: "Ride-hailing experience focused on quick booking, live tracking, and trust-building micro-interactions.",
     href: "https://www.behance.net/gallery/197015011/Taxi-Mobile-App",
-    gradient: "linear-gradient(135deg, #1F1B4D 0%, #6C47FF 100%)",
+    image: taxiImg,
+    bg: "#FFFFFF",
   },
   {
     name: "Wildlife Landing Page",
     category: "Responsive Web",
     desc: "Cinematic, responsive landing page celebrating wildlife conservation through bold typography and imagery.",
     href: "https://www.behance.net/gallery/191938247/A-Wildlife-website-landing-page-(Responsive)",
-    gradient: "linear-gradient(135deg, #0F766E 0%, #84CC16 100%)",
+    image: wildlifeImg,
+    bg: "#5A6B4A",
   },
   {
     name: "Shopa — Payment Terminal",
     category: "Product Design",
     desc: "POS terminal flow with a built-in tip feature, balancing speed at checkout with merchant clarity.",
     href: "https://www.behance.net/gallery/186985277/Shopa-A-Payment-Terminal-With-A-Tip-Feature",
-    gradient: "linear-gradient(135deg, #312E81 0%, #EC4899 100%)",
+    image: shopaImg,
+    bg: "#3A5BBF",
   },
   {
     name: "Renewable Energy Website",
     category: "Web Design",
     desc: "Marketing website for a renewable energy brand — clean information architecture and confident hero moments.",
     href: "https://www.behance.net/gallery/183620817/A-Renewable-Energy-Website",
-    gradient: "linear-gradient(135deg, #0EA5E9 0%, #22C55E 100%)",
+    image: renewableImg,
+    bg: "#3F6552",
   },
   {
     name: "Charity Hub Landing Page",
     category: "Web Design",
     desc: "Warm, conversion-focused landing page for a charity organization — donations, programs, and impact stories.",
     href: "https://www.behance.net/gallery/191839847/A-charity-organization-landing-page",
-    gradient: "linear-gradient(135deg, #F59E0B 0%, #EF4444 100%)",
+    image: charityImg,
+    bg: "#F08A3C",
   },
 ];
 
