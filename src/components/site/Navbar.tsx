@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, Moon, Sun, X } from "lucide-react";
-import { useTheme } from "@/hooks/use-theme";
+import { Menu, X } from "lucide-react";
 
 const links = [
   { label: "Work", href: "#work" },
@@ -10,7 +9,6 @@ const links = [
 ];
 
 export function Navbar() {
-  const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -26,14 +24,6 @@ export function Navbar() {
           </a>
 
           <div className="flex items-center gap-2">
-            <button
-              onClick={toggle}
-              aria-label="Toggle theme"
-              className="size-11 rounded-full glass-nav border border-border flex items-center justify-center hover:border-foreground/40 transition-colors"
-            >
-              {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
-            </button>
-
             <a
               href="#contact"
               className="hidden sm:inline-flex items-center gap-2 rounded-full glass-nav border border-border px-5 h-11 text-sm font-medium hover:border-foreground/40 transition-colors"
