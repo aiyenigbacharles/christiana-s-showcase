@@ -1,4 +1,5 @@
 import { Reveal } from "./Reveal";
+import aboutPortrait from "@/assets/tiana-3.png";
 
 const skills = [
   "Figma",
@@ -16,16 +17,12 @@ export function About() {
     <section id="about" className="px-6 py-24 md:py-32 bg-surface/50">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-[360px_1fr] gap-12 md:gap-16 items-center">
         <Reveal>
-          <div
-            className="aspect-square w-full max-w-[360px] mx-auto rounded-full flex items-center justify-center"
-            style={{
-              background:
-                "radial-gradient(circle at 30% 30%, #FFD9D2 0%, #E0CCFF 60%, #C8B5FF 100%)",
-            }}
-          >
-            <span className="font-display italic font-bold text-[140px] text-primary/80 leading-none">
-              CS
-            </span>
+          <div className="aspect-[3/4] w-full max-w-[360px] mx-auto rounded-3xl overflow-hidden border border-border bg-surface">
+            <img
+              src={aboutPortrait}
+              alt="Christiana Salawudeen"
+              className="w-full h-full object-cover"
+            />
           </div>
         </Reveal>
 

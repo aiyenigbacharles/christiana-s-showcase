@@ -1,5 +1,4 @@
-import { Mouse } from "lucide-react";
-import heroPortrait from "@/assets/hero-portrait.jpg";
+import heroPortrait from "@/assets/tiana-1.jpg";
 
 const tickerItems = [
   "Figma",
@@ -37,7 +36,7 @@ export function Hero() {
 
       {/* Massive headline overlay */}
       <div className="relative z-10 px-5 md:px-10 pb-32 md:pb-40">
-        <h1 className="font-display font-bold uppercase tracking-[-0.04em] leading-[0.85] text-foreground text-[19vw] md:text-[16.5vw] text-center">
+        <h1 className="font-display font-bold uppercase tracking-[-0.04em] leading-[0.9] text-foreground text-[12vw] md:text-[9vw] text-center">
           <span className="block">Product</span>
           <span className="block">
             <span className="font-serif-italic font-normal text-primary lowercase tracking-tight">

@@ -1,4 +1,4 @@
-import { Linkedin, Mail } from "lucide-react";
+import { Linkedin, Mail, Twitter } from "lucide-react";
 import { Reveal } from "./Reveal";
 
 export function Contact() {
@@ -40,6 +40,16 @@ export function Contact() {
               >
                 <Linkedin className="size-4" />
                 Connect on LinkedIn
+              </a>
+              <a
+                href="https://x.com/tiana_quin"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-pill border px-7 h-12 text-sm font-medium hover:scale-[1.03] transition-transform"
+                style={{ borderColor: "#F5F5F5", color: "#F5F5F5" }}
+              >
+                <Twitter className="size-4" />
+                Follow on X
               </a>
             </div>
 
