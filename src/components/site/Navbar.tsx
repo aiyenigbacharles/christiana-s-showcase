@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const links = [
@@ -10,23 +10,54 @@ const links = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const lastY = useRef(0);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 12);
+      // hide when scrolling down past 120, show when scrolling up
+      if (y > 120 && y > lastY.current) setHidden(true);
+      else setHidden(false);
+      lastY.current = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50">
-        <div className="flex items-center justify-between px-5 md:px-10 py-5 md:py-7">
-          <a href="#top" className="font-display text-2xl md:text-3xl font-bold tracking-tight">
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-transform duration-500 ease-out ${
+          hidden ? "-translate-y-full" : "translate-y-0"
+        }`}
+      >
+        <div
+          className={`flex items-center justify-between px-4 md:px-8 transition-all duration-300 ${
+            scrolled ? "py-3" : "py-5 md:py-6"
+          }`}
+        >
+          <a
+            href="#top"
+            className={`inline-flex items-center rounded-full font-display font-semibold tracking-tight transition-all duration-300 ${
+              scrolled
+                ? "glass-nav border border-border/60 px-4 h-11 text-base md:text-lg"
+                : "px-1 text-2xl md:text-3xl"
+            }`}
+          >
             Christiana<span className="text-primary">.</span>
           </a>
 
           <div className="flex items-center gap-2">
             <a
               href="#contact"
-              className="hidden sm:inline-flex items-center gap-2 rounded-full glass-nav border border-border px-5 h-11 text-sm font-medium hover:border-foreground/40 transition-colors"
+              className="hidden sm:inline-flex items-center gap-2 rounded-full glass-nav border border-border/60 px-5 h-11 text-sm font-medium hover:border-foreground/40 transition-colors"
             >
               Let's work together
             </a>
@@ -34,7 +65,7 @@ export function Navbar() {
             <button
               onClick={() => setOpen(true)}
               aria-label="Menu"
-              className="size-11 rounded-full glass-nav border border-border flex items-center justify-center hover:border-foreground/40 transition-colors"
+              className="size-11 rounded-full glass-nav border border-border/60 flex items-center justify-center hover:border-foreground/40 transition-colors"
             >
               <Menu className="size-4" />
             </button>
