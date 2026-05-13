@@ -1,4 +1,4 @@
-import { Linkedin, Mail, Figma } from "lucide-react";
+import { Linkedin, Mail, Figma, Twitter } from "lucide-react";
 
 const cols = [
   {
@@ -27,6 +27,7 @@ const cols = [
         href: "https://www.linkedin.com/in/christiana-salawudeen",
         external: true,
       },
+      { label: "X (Twitter)", href: "https://x.com/tiana_quin", external: true },
       { label: "Email", href: "mailto:queenchristiana1999@gmail.com", external: true },
     ],
   },
@@ -53,6 +54,15 @@ export function Footer() {
                 className="size-10 rounded-full border border-border flex items-center justify-center hover:bg-surface hover:text-primary transition-colors"
               >
                 <Linkedin className="size-4" />
+              </a>
+              <a
+                href="https://x.com/tiana_quin"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X (Twitter)"
+                className="size-10 rounded-full border border-border flex items-center justify-center hover:bg-surface hover:text-primary transition-colors"
+              >
+                <Twitter className="size-4" />
               </a>
               <a
                 href="https://www.behance.net/queenchristiana"
