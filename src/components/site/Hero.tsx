@@ -78,7 +78,7 @@ export function Hero() {
               <span className="block">Product</span>
               <span className="block">
                 <span className="font-serif-italic font-normal text-primary lowercase tracking-tight pr-3">
-                  &amp;
+                  
                 </span>
                 Designer
               </span>
