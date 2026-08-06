@@ -7,6 +7,7 @@ import wildlifeImg from "@/assets/projects/wildlife.png";
 import shopaImg from "@/assets/projects/shopa.png";
 import renewableImg from "@/assets/projects/renewable.png";
 import charityImg from "@/assets/projects/charity.png";
+import ntfxTradingImg from "@/assets/projects/ntfx-trading.png";
 
 const projects = [
   {
@@ -64,6 +65,14 @@ const projects = [
     href: "https://www.behance.net/gallery/191839847/A-charity-organization-landing-page",
     image: charityImg,
     bg: "#F08A3C",
+  },
+  {
+    name: "NTFX Trading",
+    category: "Web Design",
+    desc: "Online forex trading education platform offering structured courses, expert mentorship, trading strategies, and a supportive community for beginner and experienced traders.",
+    href: "https://www.ntfxtrading.com/",
+    image: ntfxTradingImg,
+    bg: "#0A1712",
   },
 ];
 
