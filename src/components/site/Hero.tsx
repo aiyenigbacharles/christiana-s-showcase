@@ -146,12 +146,7 @@ export function Hero() {
               style={{ fontSize: "clamp(3.2rem, 14vw, 4.5rem)" }}
             >
               <span className="block">Product</span>
-              <span className="block">
-                <span className="font-serif-italic font-normal text-primary lowercase tracking-tight pr-2">
-                  &amp;
-                </span>
-                Designer
-              </span>
+              <span className="block">Designer</span>
             </h1>
           </Reveal>
           <Reveal delay={160}>
