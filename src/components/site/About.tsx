@@ -76,6 +76,13 @@ export function About() {
                   </span>
                 ))}
               </div>
+              <a
+                href="mailto:queenchristiana1999@gmail.com"
+                className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-pill px-7 h-12 text-sm font-medium hover:scale-[1.02] transition-transform"
+                style={{ backgroundColor: "#FF6A3D", color: "#0B0C12" }}
+              >
+                Work With Me
+              </a>
             </div>
           </div>
 
@@ -115,7 +122,7 @@ export function About() {
                 </p>
               </Reveal>
               <Reveal delay={80}>
-                <h2 className="font-display font-bold text-[44px] leading-[1.05] tracking-tight text-white">
+                <h2 className="font-display font-bold text-[40px] lg:text-[48px] leading-[1.05] tracking-tight text-white">
                   The designer who
                   <br />
                   also{" "}

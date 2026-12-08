@@ -10,7 +10,7 @@ export function Intro() {
           </p>
         </Reveal>
         <Reveal delay={120} className="md:col-span-9">
-          <p className="font-display text-[28px] md:text-[44px] leading-[1.15] tracking-[-0.03em] font-medium">
+          <p className="font-display text-[26px] md:text-[46px] leading-[1.18] md:leading-[1.15] tracking-[-0.03em] font-medium">
             Christiana Salawudeen is a{" "}
             <span className="font-serif-italic text-primary">Product Designer</span> and{" "}
             <span className="font-serif-italic text-primary">Virtual Assistant</span> based in

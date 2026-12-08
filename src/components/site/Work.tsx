@@ -17,6 +17,7 @@ const projects = [
     href: "https://www.behance.net/gallery/226377575/E-commerce-mobile-app",
     image: ecommerceImg,
     bg: "#F2EBDC",
+    wide: true,
   },
   {
     name: "Responsive About Us Page",
@@ -41,6 +42,7 @@ const projects = [
     href: "https://www.behance.net/gallery/191938247/A-Wildlife-website-landing-page-(Responsive)",
     image: wildlifeImg,
     bg: "#5A6B4A",
+    wide: true,
   },
   {
     name: "Shopa — Payment Terminal",
@@ -69,7 +71,7 @@ const projects = [
   {
     name: "NTFX Trading",
     category: "Web Design",
-    desc: "Online forex trading education platform offering structured courses, expert mentorship, trading strategies, and a supportive community for beginner and experienced traders.",
+    desc: "Forex trading education platform offering structured courses, mentorship, and a supportive trader community.",
     href: "https://www.ntfxtrading.com/",
     image: ntfxTradingImg,
     bg: "#0A1712",
@@ -78,22 +80,29 @@ const projects = [
 
 export function Work() {
   return (
-    <section id="work" className="px-6 py-24 md:py-32 bg-surface/50">
+    <section id="work" className="px-5 md:px-10 py-20 md:py-32 bg-surface/40">
       <div className="max-w-6xl mx-auto">
         <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
-            <h2 className="font-display font-bold text-[30px] md:text-[48px] leading-[1.05] tracking-tight">
-              Selected <em className="font-serif-italic text-primary">Work</em>
+          <p className="text-[10px] md:text-xs uppercase tracking-[0.28em] text-muted-foreground mb-6">
+            ✦ Selected Work
+          </p>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+            <h2 className="font-display font-bold text-[30px] md:text-[52px] leading-[1.05] tracking-tight">
+              Projects with <em className="font-serif-italic text-primary">purpose.</em>
             </h2>
-            <p className="text-muted-foreground max-w-md">
-              Projects that blend design thinking with real-world impact.
+            <p className="text-muted-foreground max-w-md text-sm md:text-base">
+              A selection of product design work — mobile, web, and everything between.
             </p>
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {projects.map((p, i) => (
-            <Reveal key={p.name} delay={i * 80}>
+            <Reveal
+              key={p.name}
+              delay={(i % 3) * 70}
+              className={p.wide ? "sm:col-span-2" : undefined}
+            >
               <a
                 href={p.href}
                 target="_blank"
@@ -101,7 +110,7 @@ export function Work() {
                 className="group block rounded-2xl bg-background border border-border overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift h-full"
               >
                 <div
-                  className="aspect-[4/3] w-full relative overflow-hidden"
+                  className="aspect-[16/10] w-full relative overflow-hidden"
                   style={{ backgroundColor: p.bg }}
                 >
                   <img
@@ -110,17 +119,18 @@ export function Work() {
                     loading="lazy"
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   />
+                  {/* Edge fade like the feature menu scenes */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 </div>
-                <div className="p-6">
-                  <span className="inline-block rounded-pill bg-surface border border-border px-3 py-1 text-xs font-medium text-muted-foreground mb-3">
-                    {p.category}
-                  </span>
-                  <h3 className="font-display text-xl font-semibold mb-2">{p.name}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">{p.desc}</p>
-                  <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
-                    View Project
-                    <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
-                  </span>
+                <div className="p-5 md:p-6">
+                  <div className="flex items-center justify-between gap-3 mb-2.5">
+                    <span className="inline-block rounded-pill bg-surface border border-border px-3 py-1 text-[11px] font-medium text-muted-foreground">
+                      {p.category}
+                    </span>
+                    <ArrowRight className="size-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
+                  </div>
+                  <h3 className="font-display text-lg md:text-xl font-semibold">{p.name}</h3>
+                  <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
                 </div>
               </a>
             </Reveal>
